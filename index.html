@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gerador de Tabuada</title>
+  <style>
+    :root {
+      --bg:#f3f6fb;
+      --card:#ffffff;
+      --accent:#2463eb;
+      --accent-2:#1e7ae2;
+    }
+    * { box-sizing: border-box }
+    body {
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: var(--card);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 8px 30px rgba(15,23,42,0.08);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #0f172a;
+    }
+    p.lead {
+      margin: 0 0 18px;
+      color: #475569;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    input[type=number] {
+      flex: 1;
+      min-width: 120px;
+      padding: 10px 12px;
+      border: 1px solid #e6eefc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.secondary {
+      background: #e6eefc;
+      color: var(--accent);
+    }
+    .resultado {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 12px;
+      font-family: SFMono-Regular, Menlo, Monaco, monospace;
+      color: #0f172a;
+      min-height: 44px;
+      line-height: 1.8; /* espaçamento maior */
+    }
+    .erro {
+      color: #b91c1c;
+    }
+    footer {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #64748b;
+      text-align: center;
+    }
+    @media (max-width:480px) {
+      .controls { flex-direction: column }
+      button { width: 100% }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="title">
+    <h1 id="title">Gerador de Tabuada</h1>
+    <p class="lead">Digite um número inteiro entre <strong>1</strong> e <strong>10</strong> e clique em <em>Gerar</em>.</p>
+
+    <div class="controls">
+      <input id="numero" type="number" inputmode="numeric" min="1" max="10" placeholder="Ex: 5" aria-label="Número (1 a 10)">
+      <button id="gerarBtn">Gerar</button>
+      <button id="limparBtn" class="secondary" aria-label="Limpar">Limpar</button>
+    </div>
+
+    <div id="resultado" class="resultado" aria-live="polite"></div>
+
+    <footer>
+      Projeto para a disciplina <strong>Desenvolvimento Front-End</strong><br>
+      Professor Pedro Borges — Desenvolvido por <strong>Welden Carlos Penteado Junior</strong>
+    </footer>
+  </div>
+
+  <script>
+    const numeroInput = document.getElementById('numero');
+    const resultadoDiv = document.getElementById('resultado');
+    const gerarBtn = document.getElementById('gerarBtn');
+    const limparBtn = document.getElementById('limparBtn');
+
+    function gerarTabuada() {
+      const raw = numeroInput.value.trim();
+      const num = Number(raw);
+      resultadoDiv.classList.remove('erro');
+      resultadoDiv.innerHTML = "";
+
+      if (!raw || Number.isNaN(num) || !Number.isInteger(num)) {
+        resultadoDiv.classList.add('erro');
+        resultadoDiv.textContent = 'Digite um número inteiro válido entre 1 e 10.';
+        return;
+      }
+      if (num < 1 || num > 10) {
+        resultadoDiv.classList.add('erro');
+        resultadoDiv.textContent = 'O número deve estar entre 1 e 10.';
+        return;
+      }
+
+      let tabuada = `<strong>Tabuada do ${num}</strong><br><br>`;
+      for (let i = 1; i <= 10; i++) {
+        tabuada += `${num} x ${i} = ${num * i}<br>`;
+      }
+      resultadoDiv.innerHTML = tabuada;
+    }
+
+    gerarBtn.addEventListener('click', gerarTabuada);
+    numeroInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') gerarTabuada();
+    });
+    limparBtn.addEventListener('click', () => {
+      numeroInput.value = '';
+      resultadoDiv.innerHTML = '';
+      resultadoDiv.classList.remove('erro');
+      numeroInput.focus();
+    });
+  </script>
+</body>
+</html>
